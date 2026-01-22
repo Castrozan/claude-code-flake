@@ -1,6 +1,8 @@
 # Claude Code Flake
 
-A standalone Nix flake providing Claude Code configuration as a reusable home-manager module.
+[![CI](https://github.com/castrozan/claude-code-flake/actions/workflows/ci.yml/badge.svg)](https://github.com/castrozan/claude-code-flake/actions/workflows/ci.yml)
+
+A Nix flake providing Claude Code configuration as a reusable home-manager module. Declaratively configure Claude Code with agents, skills, hooks, and rules using Nix and git version control.
 
 ## Features
 
@@ -15,14 +17,6 @@ A standalone Nix flake providing Claude Code configuration as a reusable home-ma
 
 ## Quick Start
 
-### Option 1: Standalone with home-manager switch
-
-```bash
-home-manager switch --flake github:user/claude-code-flake
-```
-
-### Option 2: As a flake input in your existing configuration
-
 Add to your `flake.nix`:
 
 ```nix
@@ -30,7 +24,7 @@ Add to your `flake.nix`:
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";
-    claude-code-flake.url = "github:user/claude-code-flake";
+    claude-code-flake.url = "github:castrozan/claude-code-flake";
   };
 
   outputs = { self, nixpkgs, home-manager, claude-code-flake, ... }:
@@ -51,6 +45,12 @@ Add to your `flake.nix`:
       };
     };
 }
+```
+
+Then apply:
+
+```bash
+home-manager switch --flake .#your-username
 ```
 
 ## Configuration Options
